@@ -1235,3 +1235,46 @@ export async function rechercher(brut: string): Promise<Recherche> {
     totalPieces: brutPieces?.total ?? pieces.length,
   };
 }
+
+/* ---------- les drops ---------- */
+
+/** Les pièces qu'une marque a mises en ligne un même jour (migration 56). */
+export type Drop = {
+  jour: string;
+  brand_id: string;
+  brand_slug: string;
+  brand_name: string;
+  logo_url: string | null;
+  total: number;
+  pieces: Product[];
+};
+
+/**
+ * Les drops des deux dernières semaines, repérés par la relecture
+ * nocturne des catalogues : une pièce vue pour la première fois est une
+ * pièce qui vient de tomber. Le premier import d'une marque est écarté
+ * par la base.
+ */
+const lireLesDrops = unstable_cache(
+  async (): Promise<Drop[]> => {
+    const supabase = createPublicClient();
+    if (!supabase) return [];
+    const { data, error } = await supabase.rpc("derniers_drops", { p_jours: 14, p_par_drop: 12 });
+    // Une erreur lève, pour que le cache ne garde pas une liste vide une demi-heure.
+    if (error) throw new Error(error.message);
+    return (data ?? []) as Drop[];
+  },
+  ["derniers-drops"],
+  // La relecture passe la nuit : une demi-heure de cache ne cache rien de neuf.
+  { revalidate: 1800 }
+);
+
+export async function getDerniersDrops(): Promise<Drop[]> {
+  try {
+    return await lireLesDrops();
+  } catch (e) {
+    console.error("[drops]", e);
+    return [];
+  }
+}
+

@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
        principales du site. */
     { url: `${SITE}/pieces`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE}/populaires`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE}/drops`, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE}/posts`, changeFrequency: "weekly", priority: 0.8 },
     // Le fil seulement : les annonces sont éphémères, et la plupart
     // n'ont plus d'objet quand un moteur repasse.

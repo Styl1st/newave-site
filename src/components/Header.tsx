@@ -17,6 +17,7 @@ const NAV = [
   // bout, et les deux se répondent.
   { href: "/pieces", label: "Pièces" },
   { href: "/swipe", label: "Swipe" },
+  { href: "/drops", label: "Drops" },
   { href: "/posts", label: "Posts" },
   { href: "/populaires", label: "Coups de cœur" },
   { href: "/forum", label: "Forum" },
@@ -124,7 +125,7 @@ export default async function Header() {
          * seuils écrits à la main ici, voir `LiensBarre`.
          */
         liens={[
-          ...NAV.slice(0, 7),
+          ...NAV.slice(0, 8),
           ...(profile?.role === "admin" ? [{ href: "/admin", label: "Admin" }] : []),
         ]}
         navFin={

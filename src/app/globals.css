@@ -7115,3 +7115,33 @@ html[data-fige="1"] img[data-progressif] { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .sw-carte { transition-duration: .01s; animation: none; }
 }
+
+/* ---------- les drops ----------
+   Un jour, puis une marque par ligne : son nom, combien de pièces, et
+   une bande qui défile à l'horizontale. Pas de grille : une marque qui
+   droppe quarante pièces ne doit pas pousser les autres hors de l'écran. */
+.dr-jour { margin-top: clamp(30px, 6vw, 48px); }
+.dr-date {
+  margin: 0 0 14px; font-size: clamp(19px, 4vw, 26px); font-weight: 800; letter-spacing: -.02em;
+  color: var(--color-white); text-transform: capitalize;
+}
+.dr-drop + .dr-drop { margin-top: 26px; }
+.dr-marque { display: flex; align-items: center; gap: 10px; width: fit-content; margin-bottom: 10px; color: var(--color-white); }
+.dr-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: contain; background: #fff; padding: 3px; flex: none; }
+.dr-nom { font-weight: 800; font-size: 15.5px; letter-spacing: -.01em; }
+.dr-compte { font-size: 12.5px; color: color-mix(in srgb, var(--color-white) 70%, transparent); }
+@media (hover: hover) { .dr-marque:hover .dr-nom { text-decoration: underline; text-underline-offset: 3px; } }
+.dr-rail {
+  display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; padding-bottom: 6px;
+  margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+}
+.dr-piece { flex: none; width: clamp(150px, 40vw, 200px); scroll-snap-align: start; }
+.dr-suite {
+  flex: none; width: 120px; align-self: stretch; display: grid; place-content: center; text-align: center;
+  border-radius: 14px; font-weight: 800; font-size: 22px; color: var(--color-white);
+  border: 1.5px dashed color-mix(in srgb, var(--color-white) 30%, transparent);
+}
+.dr-suite span { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; opacity: .75; }
+@media (hover: hover) { .dr-suite:hover { background: color-mix(in srgb, var(--color-white) 8%, transparent); } }
+
