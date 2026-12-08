@@ -1,10 +1,9 @@
 import Link from "next/link";
 import BarreDuHaut from "./BarreDuHaut";
-import LienNav from "./LienNav";
 import MobileMenu from "./MobileMenu";
 import BoutonConnexion from "./BoutonConnexion";
 import PastilleMessages from "./messages/PastilleMessages";
-import { IconCoeur } from "./Icons";
+import IconeNommee, { DESSINS_BARRE } from "./IconeNommee";
 import { getProfile } from "@/lib/auth";
 import { photoSure } from "@/lib/forum";
 import { getMesMarques } from "@/lib/brand-space";
@@ -145,13 +144,8 @@ export default async function Header() {
              * mur de connexion.
              */}
             {profile && (
-              <Link
-                href="/favoris"
-                aria-label="Marques suivies"
-                title="Marques suivies"
-                className="puce-barre ml-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:text-white active:scale-95"
-              >
-                <IconCoeur className="h-[17px] w-[17px]" />
+              <Link href="/favoris" aria-label="Marques suivies" className="li-lien li-survol">
+                <IconeNommee dessin={DESSINS_BARRE.coeur} label="Suivies" />
               </Link>
             )}
 
@@ -161,9 +155,13 @@ export default async function Header() {
             {maMarque && (
               <Link
                 href={maMarque}
-                className="puce-barre ml-1.5 shrink-0 whitespace-nowrap rounded-full border border-white/30 px-4 py-2 text-[12.5px] font-bold text-white transition hover:border-white/60 active:scale-[.97]"
+                aria-label={mesMarques.length === 1 ? "Ma marque" : "Mes marques"}
+                className="li-lien li-survol"
               >
-                {mesMarques.length === 1 ? "Ma marque" : "Mes marques"}
+                <IconeNommee
+                  dessin={DESSINS_BARRE.boutique}
+                  label={mesMarques.length === 1 ? "Ma marque" : "Mes marques"}
+                />
               </Link>
             )}
 
@@ -198,20 +196,10 @@ export default async function Header() {
              * du site devenait « proposer une marque ». Il garde sa place
              * et son libellé, avec le dessin de « Ma marque ».
              */}
-            <Link
-              href="/candidature"
-              title="Proposer une marque"
-              aria-label="Proposer une marque"
-              className="puce-barre ml-1.5 shrink-0 whitespace-nowrap rounded-full border border-white/30 px-4 py-2 text-[12.5px] font-bold text-white transition hover:border-white/60 active:scale-[.97]"
-            >
-              {maMarque ? (
-                "Proposer"
-              ) : (
-                <>
-                  <span className="xl:hidden">Proposer</span>
-                  <span className="hidden xl:inline">Proposer une marque</span>
-                </>
-              )}
+            {/* Le seul lien de la droite dont le nom reste écrit : c'est l'appel
+                aux marques, il doit se lire sans survol. */}
+            <Link href="/candidature" aria-label="Proposer une marque" className="li-lien li-ouvert">
+              <IconeNommee dessin={DESSINS_BARRE.plus} label="Proposer" />
             </Link>
 
             {/* Les messages privés du forum, à gauche de l'avatar, avec le
@@ -228,9 +216,9 @@ export default async function Header() {
                 {photo ? <PhotoPuce src={photo} /> : (profile.display_name ?? profile.email ?? "?").charAt(0).toUpperCase()}
               </Link>
             ) : (
-              <LienNav href="/connexion" className="ml-1">
-                Connexion
-              </LienNav>
+              <Link href="/connexion" aria-label="Connexion" className="li-lien li-ouvert">
+                <IconeNommee dessin={DESSINS_BARRE.personne} label="Connexion" />
+              </Link>
             )}
           </>
         }

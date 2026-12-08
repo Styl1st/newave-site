@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconLoupe } from "./Icons";
 import LiensIcones from "./LiensIcones";
+import IconeNommee, { DESSINS_BARRE } from "./IconeNommee";
 import PanneauRecherche from "./recherche/PanneauRecherche";
 import { MINIMUM, useRecherche } from "./recherche/useRecherche";
 import { aUnChampLocal } from "./recherche/champLocal";
@@ -280,8 +281,6 @@ export default function BarreDuHaut({
                 <LiensIcones liens={liens} />
               </div>
 
-              <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-white/18" />
-
               {/*
                * LA LOUPE N'EST PLUS UN LIEN, ET C'EST TOUT LE CHANTIER.
                *
@@ -298,10 +297,9 @@ export default function BarreDuHaut({
                 aria-label="Chercher une marque"
                 aria-expanded={false}
                 aria-controls={PANNEAU}
-                title="Chercher une marque"
-                className="puce-barre grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:text-white active:scale-95"
+                className="li-lien li-survol"
               >
-                {loupe}
+                <IconeNommee dessin={DESSINS_BARRE.loupe} label="Rechercher" />
               </button>
 
               {navFin}

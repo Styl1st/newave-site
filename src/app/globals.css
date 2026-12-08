@@ -7229,3 +7229,23 @@ html[data-clair="1"] .li-lueur { background: rgba(255, 255, 255, .55); box-shado
 .barre-nue .puce-barre:not(.menu-panneau *) svg { width: 19px; height: 19px; }
 .barre-nue .puce-avatar { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background-image: none; }
 html[data-clair="1"] .barre-nue .puce-barre:not(.puce-avatar):not(.menu-panneau *):hover { background-color: rgba(34, 16, 70, .07); }
+
+/* La droite de la barre : les mêmes icônes que la gauche. Leur nom
+   s'ouvre au survol (`.li-survol`), sauf « Proposer » et « Connexion »
+   qui restent écrits (`.li-ouvert`). Une teinte légère au survol tient
+   lieu de lueur : elle ne voyage qu'entre les pages, à gauche. */
+button.li-lien { border: 0; background: none; font: inherit; cursor: pointer; }
+.li-survol:hover, .li-survol:focus-visible { color: var(--color-white); }
+.li-survol:hover .li-nom, .li-survol:focus-visible .li-nom { grid-template-columns: 1fr; margin-left: 8px; }
+.li-survol:hover .li-nom > span, .li-survol:focus-visible .li-nom > span {
+  opacity: 1; color: transparent;
+  background: linear-gradient(100deg, #fff 0%, #b9aee8 22%, #fff 42%, #8d7bd4 62%, #fff 82%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; animation: li-chrome 3.4s linear infinite;
+}
+html[data-clair="1"] .li-survol:hover .li-nom > span {
+  background-image: linear-gradient(100deg, #221046 0%, #6a4fb8 22%, #221046 42%, #8d5cc9 62%, #221046 82%);
+}
+.barre-nue nav > .li-lien { transition: color .25s, background-color .25s; }
+.barre-nue nav > .li-lien:hover, .barre-nue nav > .li-lien:focus-visible { background-color: rgba(255, 255, 255, .1); }
+html[data-clair="1"] .barre-nue nav > .li-lien:hover { background-color: rgba(34, 16, 70, .07); }
+.barre-nue .puce-barre:not(.puce-avatar) { margin-left: 0; }
