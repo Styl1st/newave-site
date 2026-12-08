@@ -203,7 +203,7 @@ export default function BarreDuHaut({
 
       {/* Le verre et le liseré ne reviennent que pour la recherche : un
           champ de saisie a besoin d'un cadre pour se lire comme tel. */}
-      <div className={`${ouvert ? "barre barre-anneau " : ""}relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5`}>
+      <div className={`${ouvert ? "barre barre-anneau " : "barre-nue "}relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5`}>
         {/* Le liseré chromé qui dérive, porté par la carte graphique et
             non plus par le processeur. Voir `.anneau-chrome`. */}
         {ouvert && <span className="anneau-chrome" aria-hidden="true" />}

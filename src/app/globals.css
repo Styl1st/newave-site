@@ -7211,3 +7211,21 @@ html[data-clair="1"] .li-lueur { background: rgba(255, 255, 255, .55); box-shado
   .li-pret .li-lueur, .li-nom, .li-nom > span { transition: none; }
   .li-ouvert .li-nom > span { animation: none; }
 }
+
+/* ---------- le bout droit de la barre, au diapason des icônes ----------
+   Sans verre autour, les pastilles rondes et les boutons bordés de la
+   droite faisaient une deuxième barre à côté de la première. Ils
+   prennent donc la matière des icônes de gauche : rien au repos, une
+   teinte légère au survol, la même taille et le même trait. L'avatar
+   seul garde son rond, c'est une photo. Le panneau du menu téléphone
+   n'est pas concerné. */
+.barre-nue .puce-barre:not(.puce-avatar):not(.menu-panneau *) {
+  background-image: none; box-shadow: none; border-color: transparent;
+  color: color-mix(in srgb, var(--color-white) 72%, transparent);
+  transition: color .25s, background-color .25s;
+}
+.barre-nue .puce-barre:not(.puce-avatar):not(.menu-panneau *):hover { color: var(--color-white); background-color: rgba(255, 255, 255, .1); }
+.barre-nue .puce-barre.grid:not(.puce-avatar):not(.menu-panneau *) { width: 40px; height: 40px; }
+.barre-nue .puce-barre:not(.menu-panneau *) svg { width: 19px; height: 19px; }
+.barre-nue .puce-avatar { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background-image: none; }
+html[data-clair="1"] .barre-nue .puce-barre:not(.puce-avatar):not(.menu-panneau *):hover { background-color: rgba(34, 16, 70, .07); }

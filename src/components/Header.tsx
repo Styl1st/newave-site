@@ -223,7 +223,7 @@ export default async function Header() {
                 href="/compte"
                 aria-label="Mon compte"
                 title={profile.display_name ?? profile.email ?? "Mon compte"}
-                className="puce-barre relative ml-1.5 grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full text-[13px] font-black text-white transition active:scale-95"
+                className="puce-barre puce-avatar relative ml-1.5 grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full text-[13px] font-black text-white transition active:scale-95"
               >
                 {photo ? <PhotoPuce src={photo} /> : (profile.display_name ?? profile.email ?? "?").charAt(0).toUpperCase()}
               </Link>
