@@ -7145,3 +7145,69 @@ html[data-fige="1"] img[data-progressif] { transition: none; }
 .dr-suite span { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; opacity: .75; }
 @media (hover: hover) { .dr-suite:hover { background: color-mix(in srgb, var(--color-white) 8%, transparent); } }
 
+
+/* ---------- la barre du haut, posée sur la page ----------
+   Plus de verre autour des liens (voir `BarreDuHaut`) : au défilement,
+   un fondu de la teinte du thème, flou, passe derrière la barre et
+   s'efface vers le bas, pour que les liens restent lisibles sur ce qui
+   remonte dessous. Fixé à l'écran, il couvre toute la largeur. */
+.barre-fondu {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 0; height: 118px;
+  pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background: linear-gradient(to bottom, rgba(var(--voile), .9), rgba(var(--voile), .55) 50%, rgba(var(--voile), 0));
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent);
+}
+.barre-fondu-on { opacity: 1; }
+html[data-clair="1"] .barre-fondu {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .85), rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0));
+}
+
+/* ---------- les liens en icônes (voir `LiensIcones`) ----------
+   42 px par icône, 2 px d'écart, 8 px entre l'icône et son nom : ces
+   trois nombres sont recopiés dans le composant, qui en déduit la place
+   de la lueur. */
+.liens-icones { position: relative; display: flex; align-items: center; gap: 2px; }
+.li-lien {
+  position: relative; z-index: 1; display: flex; align-items: center; height: 40px; padding: 0 11px;
+  border-radius: 999px; color: color-mix(in srgb, var(--color-white) 72%, transparent);
+  transition: color .25s, opacity .3s;
+}
+.li-lien svg { flex: none; width: 20px; height: 20px; }
+.li-nom { display: grid; grid-template-columns: 0fr; margin-left: 0; transition: grid-template-columns .45s cubic-bezier(.3, 1.2, .4, 1), margin-left .45s cubic-bezier(.3, 1.2, .4, 1); }
+.li-nom > span { overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: .01em; opacity: 0; transition: opacity .25s; }
+.li-ouvert { color: var(--color-white); }
+.li-ouvert .li-nom { grid-template-columns: 1fr; margin-left: 8px; }
+/* Le nom ouvert est un chrome qui brille lentement, comme les sphères du site. */
+.li-ouvert .li-nom > span {
+  opacity: 1; color: transparent;
+  background: linear-gradient(100deg, #fff 0%, #b9aee8 22%, #fff 42%, #8d7bd4 62%, #fff 82%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: li-chrome 3.4s linear infinite;
+}
+html[data-clair="1"] .li-ouvert .li-nom > span {
+  background-image: linear-gradient(100deg, #221046 0%, #6a4fb8 22%, #221046 42%, #8d5cc9 62%, #221046 82%);
+}
+@keyframes li-chrome { to { background-position: -220% 0; } }
+.liens-icones:hover .li-lien:not(.li-ouvert) { opacity: .6; }
+
+/* La lueur : une pastille de verre, et derrière elle un halo pris aux
+   accents du thème, discret au repos, plein quand la souris est là. */
+.li-lueur {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; pointer-events: none;
+  background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
+.li-pret .li-lueur { transition: transform .55s cubic-bezier(.3, 1.25, .4, 1), width .5s cubic-bezier(.3, 1.2, .4, 1), opacity .3s; }
+.li-lueur::before {
+  content: ""; position: absolute; inset: -4px -8px; border-radius: 999px; filter: blur(10px); opacity: .35; transition: opacity .4s;
+  background:
+    radial-gradient(55% 95% at 28% 50%, rgba(var(--accent-1), .85), transparent 72%),
+    radial-gradient(55% 95% at 74% 50%, rgba(var(--accent-2), .85), transparent 72%);
+}
+.liens-icones:hover .li-lueur::before, .liens-icones:focus-within .li-lueur::before { opacity: 1; }
+html[data-clair="1"] .li-lueur { background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px rgba(34, 16, 70, .12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .li-pret .li-lueur, .li-nom, .li-nom > span { transition: none; }
+  .li-ouvert .li-nom > span { animation: none; }
+}

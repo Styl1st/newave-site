@@ -146,7 +146,7 @@ export default function MobileMenu({
         barre est à opacité nulle et ne reçoit plus aucun appui — il est
         donc invisible et inoffensif, et il revient en fondu avec elle.
       */}
-      <div className="md:hidden" style={{ width: 40, height: 40 }}>
+      <div className="lg:hidden" style={{ width: 40, height: 40 }}>
         <button
           ref={bouton}
           type="button"
@@ -171,7 +171,7 @@ export default function MobileMenu({
         <Portal>
           <div
             ref={panneau}
-            className="menu-panneau fixed inset-0 z-[100] md:hidden"
+            className="menu-panneau fixed inset-0 z-[100] lg:hidden"
             data-ouvert={ouvert ? "1" : undefined}
           >
             {/*

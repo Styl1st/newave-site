@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconLoupe } from "./Icons";
-import LiensBarre from "./LiensBarre";
+import LiensIcones from "./LiensIcones";
 import PanneauRecherche from "./recherche/PanneauRecherche";
 import { MINIMUM, useRecherche } from "./recherche/useRecherche";
 import { aUnChampLocal } from "./recherche/champLocal";
@@ -28,7 +28,7 @@ import { lireHistorique, noterRecherche, oublierHistorique } from "./recherche/h
  *
  * `Header` RESTE UN COMPOSANT SERVEUR et le demeure : c'est lui qui lit
  * la session, ses marques, son rôle. Il passe ici les liens de pages en
- * simple liste — c'est `LiensBarre` qui décide lesquels tiennent — et
+ * simple liste, que `LiensIcones` dessine en icônes, et
  * ce qui suit la loupe en JSX déjà rendu.
  *
  * LE VOILE EST POSÉ DANS LE `header` ET NON DANS `.barre`. Ce n'est pas
@@ -172,8 +172,20 @@ export default function BarreDuHaut({
      demi-pixel de celui des autres écrans. */
   const loupe = <IconLoupe className="h-[17px] w-[17px]" />;
 
+  /* Posée à même la page, la barre n'a plus de verre : dès qu'on défile,
+     un fondu sombre et flou passe derrière elle pour garder les liens
+     lisibles sur ce qui remonte dessous. */
+  const [defile, setDefile] = useState(false);
+  useEffect(() => {
+    const suivre = () => setDefile(window.scrollY > 8);
+    suivre();
+    window.addEventListener("scroll", suivre, { passive: true });
+    return () => window.removeEventListener("scroll", suivre);
+  }, []);
+
   return (
     <>
+      <span aria-hidden className={`barre-fondu${defile || ouvert ? " barre-fondu-on" : ""}`} />
       {/*
        * LE VOILE EST LÉGER ET SANS FLOU, et c'est la promesse de tout le
        * chantier : on doit reconnaître la page qu'on n'a pas quittée.
@@ -189,10 +201,12 @@ export default function BarreDuHaut({
         />
       )}
 
-      <div className="barre barre-anneau relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5">
+      {/* Le verre et le liseré ne reviennent que pour la recherche : un
+          champ de saisie a besoin d'un cadre pour se lire comme tel. */}
+      <div className={`${ouvert ? "barre barre-anneau " : ""}relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5`}>
         {/* Le liseré chromé qui dérive, porté par la carte graphique et
             non plus par le processeur. Voir `.anneau-chrome`. */}
-        <span className="anneau-chrome" aria-hidden="true" />
+        {ouvert && <span className="anneau-chrome" aria-hidden="true" />}
 
         {/* `contents` plutôt qu'un vrai bloc : fermé, le logo reste
             exactement l'enfant qu'il était, sans boîte en plus. */}
@@ -259,11 +273,12 @@ export default function BarreDuHaut({
         ) : (
           <>
             {/* ---------- ordinateur ---------- */}
-            {/* `flex-1` : la rangée de liens prend toute la place que
-                le logo et les outils lui laissent, et c'est cette place
-                qui décide de ce qui s'y montre. Voir `LiensBarre`. */}
-            <nav className="relative z-2 hidden min-w-0 flex-1 items-center gap-0.5 md:flex">
-              <LiensBarre liens={liens} />
+            {/* Les icônes au centre de la place que le logo et les
+                outils laissent. Voir `LiensIcones`. */}
+            <nav className="relative z-2 hidden min-w-0 flex-1 items-center gap-0.5 lg:flex">
+              <div className="mx-auto min-w-0">
+                <LiensIcones liens={liens} />
+              </div>
 
               <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-white/18" />
 
@@ -293,7 +308,7 @@ export default function BarreDuHaut({
             </nav>
 
             {/* ---------- mobile et tablette ---------- */}
-            <div className="relative z-2 flex items-center gap-2 md:hidden">
+            <div className="relative z-2 flex items-center gap-2 lg:hidden">
               {/* Le bouton se voit à trente-six pixels comme ses
                   voisins, mais s'attrape à quarante-quatre : c'est la
                   cible minimale au doigt, et l'agrandir vraiment ferait

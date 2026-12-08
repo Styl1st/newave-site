@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 /**
  * La page courante est-elle celle de ce lien ? Partagé avec le menu
- * « Plus » (`LiensBarre`), qui doit allumer les mêmes repères.
+ * barre en icônes (`LiensIcones`), qui doit allumer les mêmes repères.
  *
  * L'accueil ne correspond qu'à lui-même : sinon il resterait allumé sur
  * toutes les pages du site.

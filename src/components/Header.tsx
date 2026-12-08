@@ -119,10 +119,9 @@ export default async function Header() {
           </Link>
         }
         /*
-         * Les liens de pages, dans l'ordre de la barre. Ceux de la fin
-         * sont les premiers à se replier dans « Plus » quand la place
-         * manque : « Admin », puis « À propos », puis « Forum ». Plus de
-         * seuils écrits à la main ici, voir `LiensBarre`.
+         * Les liens de pages, dans l'ordre de la barre. En icônes, ils
+         * tiennent tous dès 1024 px : plus de menu « Plus ». Voir
+         * `LiensIcones`.
          */
         liens={[
           ...NAV.slice(0, 8),
