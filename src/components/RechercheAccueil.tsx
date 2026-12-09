@@ -236,11 +236,11 @@ export default function RechercheAccueil() {
                     key={m.slug}
                     href={`/marques/${m.slug}`}
                     onMouseEnter={() => setSurligne(i)}
-                    className={`flex items-center gap-3 rounded-[12px] px-2 py-2 transition ${
-                      i === surligne ? "bg-white/14" : "hover:bg-white/8"
+                    className={`group flex items-center gap-3 rounded-[14px] px-2.5 py-2 transition ${
+                      i === surligne ? "bg-white/10" : "hover:bg-white/6"
                     }`}
                   >
-                    <span className="grid h-[34px] w-[34px] shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white/10">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-white/8 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]">
                       {m.visuel ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -256,12 +256,13 @@ export default function RechercheAccueil() {
                       )}
                     </span>
 
-                    <span className="min-w-0 flex-1 truncate text-[14px] font-extrabold text-white">
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
                       <Surligne texte={m.name} motif={query.trim()} />
                     </span>
 
-                    <span className="hidden shrink-0 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white/50 sm:block">
-                      {[m.categorie, m.ville].filter(Boolean).join(" · ")}
+                    {/* Sur la ligne choisie, le geste remplace la catégorie. */}
+                    <span className="hidden shrink-0 text-[12px] font-semibold text-white/45 sm:block">
+                      {i === surligne ? "Entrée ↵" : [m.categorie, m.ville].filter(Boolean).join(" · ")}
                     </span>
                   </Link>
                 ))}
@@ -283,7 +284,7 @@ export default function RechercheAccueil() {
                     key={p.id}
                     href={p.adresse}
                     title={p.name}
-                    className="h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-white/10 transition hover:scale-105"
+                    className="h-[60px] w-[60px] shrink-0 overflow-hidden rounded-[14px] bg-white/8 transition hover:scale-105"
                   >
                     {p.image && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -306,9 +307,9 @@ export default function RechercheAccueil() {
           <button
             type="button"
             onClick={versLAnnuaire}
-            className="mt-3 flex w-full items-center justify-between gap-3 rounded-[12px] border-t border-white/16 px-2 pb-1 pt-3 text-left transition hover:bg-white/8"
+            className="mt-3 flex w-full items-center justify-between gap-3 rounded-[14px] px-2.5 py-2.5 text-left transition hover:bg-white/6"
           >
-            <span className="text-[13px] font-bold text-white/85">
+            <span className="text-[13px] font-bold text-white/70">
               Chercher dans l&apos;annuaire complet
             </span>
             <span className="shrink-0 text-[15px] font-black text-white/60">→</span>
@@ -336,7 +337,7 @@ function Surligne({ texte, motif }: { texte: string; motif: string }) {
   return (
     <>
       {texte.slice(0, i)}
-      <mark className="rounded-[3px] bg-[rgba(var(--accent-1),0.45)] px-0.5 text-white">
+      <mark className="bg-transparent text-white underline decoration-[rgb(var(--accent-1))] decoration-2 underline-offset-[5px]">
         {texte.slice(i, i + motif.length)}
       </mark>
       {texte.slice(i + motif.length)}
