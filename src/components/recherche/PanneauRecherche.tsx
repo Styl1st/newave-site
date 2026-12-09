@@ -252,7 +252,7 @@ export default function PanneauRecherche({
                     key={e.href}
                     href={e.href}
                     chemin={chemin}
-                    className="rounded-full bg-white/12 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.07em] text-white/84 transition hover:bg-white/20 hover:text-white"
+                    className="rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.07em] text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,.22)] transition hover:bg-white/10 hover:text-white hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)]"
                   >
                     {e.label}
                   </VersLAnnuaire>

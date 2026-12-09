@@ -43,7 +43,7 @@ import { lireHistorique, noterRecherche, oublierHistorique } from "./recherche/h
    ambré. `--voile` est la plus sombre des six teintes du dégradé
    courant, c'est-à-dire exactement la couleur qu'un fond assombri doit
    prendre — la même variable que le décor et les panneaux. */
-const VOILE = "rgba(var(--voile), .38)";
+const VOILE = "rgba(var(--voile), .74)";
 
 /**
  * LE POINT DE BASCULE, ET IL VAUT DANS LES DEUX SENS.
@@ -188,10 +188,10 @@ export default function BarreDuHaut({
     <>
       <span aria-hidden className={`barre-fondu${defile || ouvert ? " barre-fondu-on" : ""}`} />
       {/*
-       * LE VOILE EST LÉGER ET SANS FLOU, et c'est la promesse de tout le
-       * chantier : on doit reconnaître la page qu'on n'a pas quittée.
-       * Un flou la transformerait en décor, c'est-à-dire en page
-       * perdue.
+       * LE VOILE EST SANS FLOU : on doit reconnaître la page qu'on n'a
+       * pas quittée. Il est en revanche assez sombre pour que les
+       * suggestions se posent dessus sans panneau autour (voir
+       * `.rch-panneau`).
        */}
       {ouvert && (
         <div

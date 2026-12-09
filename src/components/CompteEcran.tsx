@@ -181,6 +181,7 @@ export default function CompteEcran({
         <div
           role="tabpanel"
           id="volet-apparence"
+          data-ancre=""
           aria-labelledby="onglet-apparence"
           className={onglet === "apparence" ? "" : "hidden"}
         >

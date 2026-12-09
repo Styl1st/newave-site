@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COULEURS } from "@/lib/couleurs";
 import { poserMonCoeur } from "@/lib/likes";
+import { PRODUCT_CATEGORIES } from "@/lib/taxonomy";
 import { formatPrice } from "@/lib/types";
 import { vignette } from "@/lib/vignette";
 import { PROFIL_VIDE, apprendre, traitsDuProfil, type Carte, type Profil } from "@/lib/swipe";
@@ -73,7 +74,15 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
 
   const memoireRef = useRef(memoire);
   memoireRef.current = memoire;
-  const enRoute = useRef(false);
+
+  /* Les filtres : des rayons et des couleurs, vides = tout le catalogue.
+     Chaque changement ouvre une nouvelle « génération » de pile : une
+     réponse partie avec les anciens filtres n'est plus posée. */
+  const [filtres, setFiltres] = useState<{ rayons: string[]; couleurs: string[] }>({ rayons: [], couleurs: [] });
+  const filtresRef = useRef(filtres);
+  const generation = useRef(0);
+  const [epuisee, setEpuisee] = useState(false);
+  const enRoute = useRef(-1);
 
   /* ---------- la mémoire du navigateur ---------- */
   useEffect(() => {
@@ -90,15 +99,17 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
 
   /* ---------- les piles ---------- */
   const piocher = useCallback(async (dejaEnMain: string[]) => {
-    if (enRoute.current) return;
-    enRoute.current = true;
+    const g = generation.current;
+    if (enRoute.current === g) return;
+    enRoute.current = g;
     try {
       const m = memoireRef.current;
+      const f = filtresRef.current;
       const demander = () =>
         fetch("/api/swipe", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ profil: m.profil, exclus: [...m.vus, ...dejaEnMain] }),
+          body: JSON.stringify({ profil: m.profil, exclus: [...m.vus, ...dejaEnMain], ...f }),
         });
       // Une seconde tentative avant d'afficher la panne : la première
       // lecture du jour, base froide, peut dépasser le délai du serveur.
@@ -106,17 +117,42 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
       if (!r?.ok) r = await demander();
       if (!r.ok) throw new Error(String(r.status));
       const { cartes } = (await r.json()) as { cartes: Carte[] };
+      if (g !== generation.current) return;
+      setEpuisee(cartes.length === 0);
       setPile((p) => {
         const ids = new Set(p.map((c) => c.id));
         return [...p, ...cartes.filter((c) => !ids.has(c.id))];
       });
       setChargement("pret");
     } catch {
-      setChargement((e) => (e === "attente" ? "panne" : e));
+      if (g === generation.current) setChargement((e) => (e === "attente" ? "panne" : e));
     } finally {
-      enRoute.current = false;
+      if (enRoute.current === g) enRoute.current = -1;
     }
   }, []);
+
+  const appliquer = useCallback(
+    (suivants: { rayons: string[]; couleurs: string[] }) => {
+      filtresRef.current = suivants;
+      setFiltres(suivants);
+      generation.current += 1;
+      setPile([]);
+      setRang(0);
+      setDernier(null);
+      setEpuisee(false);
+      setChargement("attente");
+      piocher([]);
+    },
+    [piocher]
+  );
+
+  // Toucher un filtre l'ajoute ou le retire ; `null` vide toute la rangée.
+  const filtrer = (cle: "rayons" | "couleurs", valeur: string | null) => {
+    const f = filtresRef.current;
+    const liste =
+      valeur === null ? [] : f[cle].includes(valeur) ? f[cle].filter((v) => v !== valeur) : [...f[cle], valeur];
+    appliquer({ ...f, [cle]: liste });
+  };
 
   // La première pile, une fois la mémoire relue.
   const premiere = useRef(false);
@@ -291,6 +327,52 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
 
   return (
     <div className="sw" ref={racine}>
+      {/* ---------- les filtres ----------
+          Posés au-dessus de la carte, comme ceux de la page Pièces : un
+          rayon ou une couleur touchés relancent une pile qui leur répond. */}
+      <div className="sw-filtres">
+        <div className="sw-filtres-rang sans-ascenseur" role="group" aria-label="Rayons">
+          <button
+            type="button"
+            aria-pressed={filtres.rayons.length === 0}
+            className="sw-filtre"
+            onClick={() => filtrer("rayons", null)}
+          >
+            Tout
+          </button>
+          {PRODUCT_CATEGORIES.map((r) => (
+            <button
+              key={r}
+              type="button"
+              aria-pressed={filtres.rayons.includes(r)}
+              className="sw-filtre"
+              onClick={() => filtrer("rayons", r)}
+            >
+              {r}
+            </button>
+          ))}
+        </div>
+        <div className="sw-filtres-rang sans-ascenseur" role="group" aria-label="Couleurs">
+          {COULEURS.map((c) => (
+            <button
+              key={c.cle}
+              type="button"
+              aria-pressed={filtres.couleurs.includes(c.cle)}
+              aria-label={c.nom}
+              title={c.nom}
+              className="sw-teinte"
+              style={{ background: c.reflet ?? c.hex }}
+              onClick={() => filtrer("couleurs", c.cle)}
+            />
+          ))}
+          {filtres.couleurs.length > 0 && (
+            <button type="button" className="bf-lien sw-teintes-effacer" onClick={() => filtrer("couleurs", null)}>
+              Effacer
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* ---------- la pile ---------- */}
       <div className="sw-scene">
         {chargement === "panne" && !carte && (
@@ -301,7 +383,19 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
             </button>
           </p>
         )}
-        {chargement !== "panne" && !carte && (
+        {chargement === "pret" && epuisee && !carte && (
+          <p className="sw-vide">
+            Plus rien avec ces filtres.{" "}
+            <button
+              type="button"
+              className="bf-lien"
+              onClick={() => appliquer({ rayons: [], couleurs: [] })}
+            >
+              Tout voir
+            </button>
+          </p>
+        )}
+        {chargement !== "panne" && !(chargement === "pret" && epuisee) && !carte && (
           <div className="sw-vide" role="status">
             <span className="vitrine-anneau" aria-hidden="true" />
             <span className="vitrine-attente-mot">Ça arrive…</span>

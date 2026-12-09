@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { PRODUCT_CATEGORIES } from "@/lib/taxonomy";
+import { CLES_COULEURS } from "@/lib/couleurs";
 import { estUneVideo, premiereImage } from "@/lib/medias";
 import { composerLaPile, profilSur, type Carte } from "@/lib/swipe";
 
@@ -36,7 +37,7 @@ type Ligne = {
 };
 
 export async function POST(request: Request) {
-  let corps: { profil?: unknown; exclus?: unknown } = {};
+  let corps: { profil?: unknown; exclus?: unknown; rayons?: unknown; couleurs?: unknown } = {};
   try {
     corps = await request.json();
   } catch {
@@ -48,6 +49,12 @@ export async function POST(request: Request) {
     ? corps.exclus.filter((x): x is string => typeof x === "string" && UUID.test(x)).slice(-300)
     : [];
 
+  // Les filtres du swipe, gardés seulement s'ils font partie des listes connues.
+  const parmi = (v: unknown, connus: readonly string[]) =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && connus.includes(x)) : [];
+  const rayons = parmi(corps.rayons, PRODUCT_CATEGORIES);
+  const couleurs = parmi(corps.couleurs, CLES_COULEURS);
+
   const supabase = createPublicClient();
   if (!supabase) return NextResponse.json({ cartes: [] });
 
@@ -55,6 +62,8 @@ export async function POST(request: Request) {
     p_taxonomie: [...PRODUCT_CATEGORIES],
     p_n: 200,
     p_exclus: exclus.length ? exclus : null,
+    p_rayons: rayons.length ? rayons : null,
+    p_couleurs: couleurs.length ? couleurs : null,
   });
 
   if (error || !Array.isArray(data)) {

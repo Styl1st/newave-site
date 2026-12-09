@@ -302,7 +302,7 @@ export default function ThemePicker({
     <div data-no-reveal className="flex flex-col gap-5">
       {/* Dire où va le réglage évite de le refaire sur chaque appareil
           en croyant qu'il ne s'enregistre pas. */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[13px] bg-white/10 px-4 py-3">
+      <div className="tp-note flex flex-wrap items-center justify-between gap-3 rounded-[13px] bg-white/10 px-4 py-3">
         <p className="m-0 min-w-0 text-[12.5px] leading-relaxed text-white/80">
           {connecte ? (
             <>
@@ -906,7 +906,7 @@ export default function ThemePicker({
 
 
           {systemeReduit && (
-            <p className={`${niveau2} m-0 rounded-[13px] bg-white/12 px-4 py-3 text-[12.5px] leading-relaxed text-white`}>
+            <p className={`${niveau2} tp-note m-0 rounded-[13px] bg-white/12 px-4 py-3 text-[12.5px] leading-relaxed text-white`}>
               Ton système demande de réduire les animations. On respecte ce réglage par
               défaut. Mais si tu choisis un mouvement ici, c&apos;est le tien qui
               s&apos;applique.

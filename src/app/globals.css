@@ -7002,11 +7002,11 @@ html[data-fige="1"] img[data-progressif] { transition: none; }
  */
 .sw-scene {
   position: relative; aspect-ratio: 4 / 5.9;
-  width: min(100%, 440px, calc((100svh - 370px) * 0.678));
+  width: min(100%, 440px, calc((100svh - 450px) * 0.678));
   min-width: min(100%, 260px);
   touch-action: pan-y;
 }
-.sw-aide { width: min(100%, 440px, max(260px, calc((100svh - 370px) * 0.678))); }
+.sw-aide { width: min(100%, 440px, max(260px, calc((100svh - 450px) * 0.678))); }
 .sw-vide {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   margin: 0; text-align: center; font-size: 14px; color: color-mix(in srgb, var(--color-white) 80%, transparent);
@@ -7345,16 +7345,37 @@ html[data-clair="1"] .cp-espace { background: none; box-shadow: none; }
 @keyframes rchEntre { from { opacity: 0; transform: translateY(5px); } }
 .barre-recherche input:focus-visible { outline: none; }
 
-.rch-panneau {
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(var(--voile), .9), rgba(var(--voile), .78));
-  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 30px 70px -30px rgba(6, 1, 18, .85), inset 0 1px 0 rgba(255, 255, 255, .12);
-  animation: rchPanneau .38s .06s cubic-bezier(.3, 1.2, .4, 1) both;
-}
+/* Sans panneau : les suggestions se posent sur le voile sombre qui
+   couvre la page (voir `BarreDuHaut`), comme le reste de la barre. */
+.rch-panneau { animation: rchPanneau .38s .06s cubic-bezier(.3, 1.2, .4, 1) both; }
 @keyframes rchPanneau { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
-html[data-clair="1"] .rch-panneau { background: rgba(255, 255, 255, .9); box-shadow: 0 30px 70px -30px rgba(60, 30, 120, .35), inset 0 0 0 1px rgba(34, 16, 70, .08); }
+html[data-clair="1"] .rch-panneau { border-radius: 22px; background: rgba(255, 255, 255, .88); }
 
 @media (prefers-reduced-motion: reduce) {
   .barre-recherche::after, .barre-recherche > *, .rch-panneau { animation: none; }
 }
+/* L'apparence suit la même règle que le profil : ses encadrés d'info
+   deviennent du texte posé sur la page. */
+[data-ancre] .tp-note { background: none; padding-inline: 0; border-radius: 0; }
+
+/* ---------- les filtres du swipe ----------
+   Deux rangées posées sur la page, qui défilent au doigt : les rayons
+   en mots, les couleurs en pastilles. Rien n'est encadré tant qu'on n'a
+   rien choisi. */
+.sw-filtres { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sw-filtres-rang { display: flex; align-items: center; gap: 4px; max-width: 100%; overflow-x: auto; padding: 3px 4px; }
+.sw-filtre {
+  flex: none; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  padding: 7px 12px; border-radius: 999px; color: color-mix(in srgb, var(--color-white) 65%, transparent);
+  transition: color .2s, background-color .2s, box-shadow .2s;
+}
+.sw-filtre:hover { color: var(--color-white); }
+.sw-filtre[aria-pressed="true"] { color: var(--color-white); background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.sw-teinte {
+  flex: none; width: 22px; height: 22px; margin: 4px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s;
+}
+.sw-teinte:hover { transform: scale(1.12); }
+.sw-teinte[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0 0 2px rgb(var(--voile)), 0 0 0 4px var(--color-white); }
+.sw-teintes-effacer { flex: none; margin-left: 6px; font-size: 12px; }
+html[data-clair="1"] .sw-filtre[aria-pressed="true"] { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(34, 16, 70, .14); }
