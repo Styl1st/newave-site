@@ -3,7 +3,8 @@ import Link from "next/link";
 import ListeFavoris from "@/components/ListeFavoris";
 import TirerUneMarque from "@/components/TirerUneMarque";
 import { CoeurPlein } from "@/components/LigneMarque";
-import ProductCard from "@/components/ProductCard";
+import Grille from "@/components/Grille";
+import ProductCard, { CADRES_VITRINE, DECALAGES_VITRINE } from "@/components/ProductCard";
 import { getFavoriteBrands } from "@/lib/favorites";
 import { getLikeCounts, getMesPiecesAimees } from "@/lib/likes";
 import { getBrands } from "@/lib/queries";
@@ -93,16 +94,23 @@ export default async function FavorisPage({ searchParams }: Props) {
             </div>
           </div>
         ) : (
-          <div className="rise rise-2 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {pieces.map((p) => (
-              <ProductCard
-                key={p.id}
-                product={p}
-                showBrand
-                canManage={false}
-                likes={{ count: coeurs.get(p.id) ?? 0, liked: true }}
-              />
-            ))}
+          // La grille de la page Pièces, cadres alternés et décalages compris.
+          <div className="rise rise-2">
+            <Grille variante="pieces" memoire="favoris-pieces" selecteur={false}>
+              {pieces.map((p, i) => (
+                <div key={p.id} data-reveal className={DECALAGES_VITRINE[i % 5]}>
+                  <ProductCard
+                    product={p}
+                    brandSlug={p.brand?.slug}
+                    likes={{ count: coeurs.get(p.id) ?? 0, liked: true }}
+                    nue
+                    ratio={CADRES_VITRINE[i % 3]}
+                    prioritaire={i < 8}
+                    showBrand
+                  />
+                </div>
+              ))}
+            </Grille>
           </div>
         )
       ) : brands.length === 0 ? (
