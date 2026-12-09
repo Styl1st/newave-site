@@ -7352,7 +7352,7 @@ html[data-clair="1"] .cp-espace { background: none; box-shadow: none; }
 html[data-clair="1"] .rch-panneau { border-radius: 22px; background: rgba(255, 255, 255, .88); }
 
 @media (prefers-reduced-motion: reduce) {
-  .barre-recherche::after, .barre-recherche > *, .rch-panneau { animation: none; }
+  .barre-recherche::after, .barre-recherche > *, .rch-panneau, .rch-flottant { animation: none; }
 }
 /* L'apparence suit la même règle que le profil : ses encadrés d'info
    deviennent du texte posé sur la page. */
@@ -7397,15 +7397,17 @@ html[data-clair="1"] .sw-filtre[aria-pressed="true"] { background: rgba(255, 255
 html[data-clair="1"] .champ.champ-trait { background-color: transparent; border: 0; }
 @media (min-width: 640px) { .champ.champ-trait { font-size: 18px; } }
 .rch-flottant {
-  /* Pas de fenêtre : une nappe sombre et floue en ellipse, sans aucun
-     bord, plus dense au centre où se lisent le champ et les suggestions. */
-  background: radial-gradient(ellipse 62% 58% at 50% 42%, rgba(var(--voile), .9) 0%, rgba(var(--voile), .78) 50%, rgba(var(--voile), 0) 100%);
-  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 100%);
-  animation: rchPanneau .32s cubic-bezier(.3, 1.2, .4, 1) both;
+  /* Un rideau sombre et flou, de toute la largeur de l'écran : il n'a donc
+     aucun bord sur les côtés. Il descend depuis le champ et s'efface vers
+     le bas en douceur. */
+  background: linear-gradient(180deg, rgba(var(--voile), 0) 0, rgba(var(--voile), .88) 70px, rgba(var(--voile), .84) 72%, rgba(var(--voile), 0) 100%);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 70%, transparent 100%);
+  animation: rchRideau .5s cubic-bezier(.22, .9, .24, 1) both;
 }
-html[data-clair="1"] .rch-flottant { background: radial-gradient(ellipse 62% 58% at 50% 42%, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .82) 50%, rgba(255, 255, 255, 0) 100%); }
+@keyframes rchRideau { from { clip-path: inset(0 0 100% 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+html[data-clair="1"] .rch-flottant { background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .92) 70px, rgba(255, 255, 255, .88) 72%, rgba(255, 255, 255, 0) 100%); }
 
 /* ---------- les appels de l'accueil ----------
    L'appel principal prend la pastille de verre et la lueur des liens de
