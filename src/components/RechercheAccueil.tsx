@@ -224,9 +224,9 @@ export default function RechercheAccueil() {
        * ancré au champ, et il descend avec lui.
        */}
       {ouvrable && (
-        <div className="rch-flottant absolute left-1/2 -top-6 z-30 w-screen -translate-x-1/2 overflow-y-auto pb-32 pt-[92px]" style={{ maxHeight: "80vh" }}>
-          {/* Le rideau prend toute la largeur de l'écran ; le contenu garde celle du champ. */}
-          <div className="mx-auto w-full max-w-[640px] px-4 sm:px-0">
+        <div className="rch-flottant absolute -left-4 -right-4 -top-6 z-30 overflow-y-auto px-4 pb-32 pt-[92px] sm:-left-16 sm:-right-16 sm:px-16" style={{ maxHeight: "80vh" }}>
+          {/* Le rideau déborde un peu du champ pour que ses bords s'effacent ; le contenu garde sa largeur. */}
+          <div>
           {proposees.length > 0 && (
             <>
               <p className="eyebrow m-0 mb-2">
