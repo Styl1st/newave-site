@@ -184,18 +184,17 @@ export default async function HomePage() {
             deux lignes, et les deux hauteurs ne s'accordent plus. Empilés,
             ils gardent leur phrase entière et se visent sans regarder. */}
         <div className="rise rise-4 mt-6 flex w-full max-w-[420px] flex-col items-stretch gap-[9px] sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3">
-          <Link href="/marques" className="card-light px-6 py-3.5 text-center">
-            <span className="relative z-3 text-[14px] font-extrabold tracking-[-0.01em]">
-              {brands.length > 0
-                ? `Explorer les ${enChiffres(brands.length)} marques`
-                : "Explorer l'annuaire"}
-            </span>
+          {/* Les mêmes matières que la barre du haut : la pastille de verre
+              et sa lueur pour l'appel principal, un simple lien pour l'autre. */}
+          <Link href="/marques" className="cta-lueur">
+            {brands.length > 0
+              ? `Explorer les ${enChiffres(brands.length)} marques`
+              : "Explorer l'annuaire"}
+            <span aria-hidden className="cta-fleche">→</span>
           </Link>
-          <Link
-            href="/posts"
-            className="rounded-[var(--radius)] border border-white/40 bg-white/8 px-6 py-3.5 text-center text-[14px] font-extrabold text-white transition hover:border-white/70 hover:bg-white/20 active:scale-[.97]"
-          >
+          <Link href="/posts" className="cta-texte">
             Voir les posts
+            <span aria-hidden className="cta-fleche">→</span>
           </Link>
         </div>
 
