@@ -293,3 +293,34 @@ export async function poserMonCoeur(
 
   return error ? { ok: false, reason: "erreur" } : { ok: true };
 }
+
+/**
+ * Toutes les pièces aimées par la personne connectée, de la dernière à
+ * la première. Sans la fenêtre de sept jours des classements : c'est sa
+ * liste à elle, pas une tendance.
+ */
+export async function getMesPiecesAimees(limite = 240): Promise<Product[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const user = await lireUtilisateur();
+  if (!user) return [];
+
+  const { data: likes } = await supabase
+    .from("product_likes")
+    .select("product_id")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(limite);
+
+  const ids = ((likes ?? []) as { product_id: string }[]).map((r) => r.product_id);
+  if (ids.length === 0) return [];
+
+  const { data: produits } = await supabase
+    .from("products")
+    .select("*, brand:brands(id,slug,name)")
+    .in("id", ids)
+    .eq("status", "published");
+
+  const parId = new Map(((produits ?? []) as unknown as Product[]).map((p) => [p.id, p]));
+  return ids.map((id) => parId.get(id)).filter((p): p is Product => Boolean(p));
+}

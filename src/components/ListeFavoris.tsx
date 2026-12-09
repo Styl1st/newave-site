@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import BrandPreview from "./BrandPreview";
+import Halo from "./Halo";
 import LigneMarque from "./LigneMarque";
 import type { Brand } from "@/lib/types";
 
@@ -46,15 +47,18 @@ export default function ListeFavoris({ brands }: { brands: Brand[] }) {
     [brands, tri]
   );
 
-  const pastille =
-    "shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.07em] transition";
-  const repos = "bg-white/12 text-white/84 hover:bg-white/20 hover:text-white";
-  const choisi = "bg-white font-extrabold text-[var(--color-ink)]";
-
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-2">
-        <span className="eyebrow shrink-0 text-white/45">Trier</span>
+      {/* La même ligne que l'annuaire, posée à même le fond, et le même
+          écouteur de souris pour son halo. Voir `LigneMarque`. */}
+      <Halo />
+      <div
+        role="group"
+        aria-label="Trier"
+        className="cp-onglets mb-4"
+        style={{ "--rang": tri === "ajout" ? 0 : 1, width: "min(100%, 280px)" } as React.CSSProperties}
+      >
+        <span aria-hidden className="cp-onglets-pastille" />
         {(
           [
             ["ajout", "Ajout récent"],
@@ -66,21 +70,23 @@ export default function ListeFavoris({ brands }: { brands: Brand[] }) {
             type="button"
             onClick={() => setTri(id)}
             aria-pressed={tri === id}
-            className={`${pastille} ${tri === id ? choisi : repos}`}
+            className={`cp-onglet${tri === id ? " cp-onglet-choisi" : ""}`}
           >
             {libelle}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col">
         {listee.map((brand) => (
-          <LigneMarque
-            key={brand.id}
-            brand={brand}
-            favori={{ initial: true }}
-            onApercu={() => setOuvert(brand.slug)}
-          />
+          <div key={brand.id} className="ligne-eco">
+            <LigneMarque
+              brand={brand}
+              favori={{ initial: true }}
+              onApercu={() => setOuvert(brand.slug)}
+              variante="halo"
+            />
+          </div>
         ))}
       </div>
 

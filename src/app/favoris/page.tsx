@@ -3,16 +3,30 @@ import Link from "next/link";
 import ListeFavoris from "@/components/ListeFavoris";
 import TirerUneMarque from "@/components/TirerUneMarque";
 import { CoeurPlein } from "@/components/LigneMarque";
+import ProductCard from "@/components/ProductCard";
 import { getFavoriteBrands } from "@/lib/favorites";
+import { getLikeCounts, getMesPiecesAimees } from "@/lib/likes";
 import { getBrands } from "@/lib/queries";
 import { requireUser } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Marques suivies" };
+export const metadata: Metadata = { title: "Mes favoris" };
 export const dynamic = "force-dynamic";
 
-export default async function FavorisPage() {
+type Props = { searchParams: Promise<{ vue?: string }> };
+
+/*
+ * DEUX LISTES À SOI, DERRIÈRE LE CŒUR DE LA BARRE : les marques qu'on
+ * suit, et les pièces qu'on a aimées (au swipe comme sur une fiche). Un
+ * paramètre d'adresse plutôt qu'un état : chaque onglet se partage et
+ * revient tel quel avec le bouton retour.
+ */
+export default async function FavorisPage({ searchParams }: Props) {
   const profile = await requireUser();
-  const brands = await getFavoriteBrands();
+  const vue = (await searchParams).vue === "pieces" ? "pieces" : "marques";
+
+  const [brands, pieces] = await Promise.all([getFavoriteBrands(), getMesPiecesAimees()]);
+  const coeurs =
+    vue === "pieces" ? await getLikeCounts(pieces.map((p) => p.id)) : new Map<string, number>();
 
   /*
    * L'annuaire ne descend QUE pour la page vide.
@@ -22,26 +36,76 @@ export default async function FavorisPage() {
    * liste pleine reviendrait à charger cent trente-six marques pour
    * n'en montrer aucune. On n'envoie que les adresses, pas les fiches.
    */
-  const aTirer = brands.length === 0 ? (await getBrands()).map((b) => b.slug) : [];
+  const aTirer =
+    vue === "marques" && brands.length === 0 ? (await getBrands()).map((b) => b.slug) : [];
 
   return (
     <div className="mx-auto w-full max-w-6xl px-[var(--pad)] py-7 sm:py-11">
       <header className="rise mb-7">
         <p className="eyebrow m-0">{profile.display_name ?? profile.email}</p>
         <h1 className="m-0 mt-2 text-[clamp(24px,5.6vw,38px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white">
-          Marques suivies
+          Mes favoris
         </h1>
         <p className="m-0 mt-4 max-w-2xl text-[15px] leading-relaxed text-white/84">
           Ta liste à toi. Elle ne se voit nulle part ailleurs.
         </p>
-        {brands.length > 0 && (
-          <p className="m-0 mt-4 text-[11px] font-black uppercase tracking-[0.18em] text-white/55">
-            {brands.length} marque{brands.length > 1 ? "s" : ""}
-          </p>
-        )}
       </header>
 
-      {brands.length === 0 ? (
+      <nav
+        aria-label="Mes favoris"
+        className="cp-onglets rise rise-1 mb-6"
+        style={{ "--rang": vue === "marques" ? 0 : 1, width: "min(100%, 380px)" } as React.CSSProperties}
+      >
+        <span aria-hidden className="cp-onglets-pastille" />
+        <Link
+          href="/favoris"
+          aria-current={vue === "marques" ? "page" : undefined}
+          className={`cp-onglet${vue === "marques" ? " cp-onglet-choisi" : ""}`}
+        >
+          Marques suivies
+          <span className="tabular-nums opacity-60">{brands.length}</span>
+        </Link>
+        <Link
+          href="/favoris?vue=pieces"
+          aria-current={vue === "pieces" ? "page" : undefined}
+          className={`cp-onglet${vue === "pieces" ? " cp-onglet-choisi" : ""}`}
+        >
+          Pièces aimées
+          <span className="tabular-nums opacity-60">{pieces.length}</span>
+        </Link>
+      </nav>
+
+      {vue === "pieces" ? (
+        pieces.length === 0 ? (
+          <div className="rise rise-2 flex flex-col items-center gap-4 py-12 text-center">
+            <CoeurPlein className="h-[30px] w-[30px] text-white/70" />
+            <p className="m-0 max-w-md text-[15px] leading-relaxed text-white/85">
+              Aucune pièce aimée pour l&apos;instant. Le cœur sur une pièce, ou « Je garde »
+              au swipe, la range ici.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 text-[13.5px] font-bold">
+              <Link href="/swipe" className="bf-lien">
+                Essayer le swipe
+              </Link>
+              <Link href="/pieces" className="bf-lien">
+                Parcourir les pièces
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="rise rise-2 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {pieces.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                showBrand
+                canManage={false}
+                likes={{ count: coeurs.get(p.id) ?? 0, liked: true }}
+              />
+            ))}
+          </div>
+        )
+      ) : brands.length === 0 ? (
         /*
          * UNE PAGE VIDE QUI PROPOSE TROIS SORTIES, ET C'EST LE POINT.
          *

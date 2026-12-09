@@ -144,8 +144,8 @@ export default async function Header() {
              * mur de connexion.
              */}
             {profile && (
-              <Link href="/favoris" aria-label="Marques suivies" className="li-lien li-survol">
-                <IconeNommee dessin={DESSINS_BARRE.coeur} label="Suivies" />
+              <Link href="/favoris" aria-label="Mes favoris : marques suivies et pièces aimées" className="li-lien li-survol">
+                <IconeNommee dessin={DESSINS_BARRE.coeur} label="Favoris" />
               </Link>
             )}
 
