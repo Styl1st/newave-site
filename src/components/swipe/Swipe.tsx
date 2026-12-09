@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COULEURS } from "@/lib/couleurs";
 import { poserMonCoeur } from "@/lib/likes";
 import { formatPrice } from "@/lib/types";
@@ -94,11 +94,16 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
     enRoute.current = true;
     try {
       const m = memoireRef.current;
-      const r = await fetch("/api/swipe", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ profil: m.profil, exclus: [...m.vus, ...dejaEnMain] }),
-      });
+      const demander = () =>
+        fetch("/api/swipe", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ profil: m.profil, exclus: [...m.vus, ...dejaEnMain] }),
+        });
+      // Une seconde tentative avant d'afficher la panne : la première
+      // lecture du jour, base froide, peut dépasser le délai du serveur.
+      let r = await demander().catch(() => null);
+      if (!r?.ok) r = await demander();
       if (!r.ok) throw new Error(String(r.status));
       const { cartes } = (await r.json()) as { cartes: Carte[] };
       setPile((p) => {
@@ -142,6 +147,28 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
   }, [pile, rang]);
 
   const carte = pile[rang];
+
+  /* ---------- les photos de la carte ----------
+     Comme sur Tinder : toucher le bord droit de la photo montre la
+     suivante, le bord gauche la précédente ; des traits en haut disent
+     combien il y en a. Une nouvelle carte repart de la première. */
+  const photos = useMemo(
+    () => (carte ? (carte.images.length ? carte.images : [carte.image]) : []),
+    [carte]
+  );
+  const [vue, setVue] = useState(0);
+  useEffect(() => setVue(0), [rang]);
+  const feuilleter = useCallback(
+    (pas: number) => setVue((v) => Math.max(0, Math.min(photos.length - 1, v + pas))),
+    [photos.length]
+  );
+  // Les autres photos de la carte sont chargées d'avance, pour défiler sans attente.
+  useEffect(() => {
+    for (const u of photos.slice(1)) {
+      const src = photo(u);
+      if (src) new Image().src = src;
+    }
+  }, [photos]);
 
   /* ---------- décider ---------- */
   const decider = useCallback(
@@ -188,10 +215,12 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
       if (cible?.closest("input, textarea, select, [contenteditable]")) return;
       if (e.key === "ArrowRight") decider(true);
       else if (e.key === "ArrowLeft") decider(false);
+      else if (e.key === "ArrowDown") feuilleter(1);
+      else if (e.key === "ArrowUp") feuilleter(-1);
     };
     window.addEventListener("keydown", touche);
     return () => window.removeEventListener("keydown", touche);
-  }, [decider]);
+  }, [decider, feuilleter]);
 
   /* ---------- le glissé ---------- */
   const carteRef = useRef<HTMLDivElement>(null);
@@ -229,15 +258,21 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
     }
   };
 
-  const auLacher = () => {
+  const auLacher = (e: React.PointerEvent) => {
     const g = glisse.current;
     glisse.current = null;
     const el = carteRef.current;
     el?.removeAttribute("data-glisse");
     if (!g || !el) return;
     if (g.image) cancelAnimationFrame(g.image);
-    const vitesse = g.dx / Math.max(1, performance.now() - g.t0);
-    if (Math.abs(g.dx) > SEUIL_PX || Math.abs(vitesse) > 0.6) {
+    const duree = performance.now() - g.t0;
+    const vitesse = g.dx / Math.max(1, duree);
+    // Un appui bref sans déplacement n'est pas un glissé : il feuillette.
+    if (e.type === "pointerup" && Math.abs(g.dx) < 6 && Math.abs(e.clientY - g.y0) < 6 && duree < 350) {
+      poser(0);
+      const r = el.getBoundingClientRect();
+      feuilleter(e.clientX - r.left < r.width / 3 ? -1 : 1);
+    } else if (Math.abs(g.dx) > SEUIL_PX || Math.abs(vitesse) > 0.6) {
       decider(g.dx > 0);
     } else {
       poser(0);
@@ -291,7 +326,19 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
           >
             <div className="sw-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo(carte.image)} alt={carte.nom} decoding="async" draggable={false} />
+              <img
+                src={photo(photos[vue] ?? carte.image)}
+                alt={photos.length > 1 ? `${carte.nom}, photo ${vue + 1} sur ${photos.length}` : carte.nom}
+                decoding="async"
+                draggable={false}
+              />
+              {photos.length > 1 && (
+                <span className="sw-barres" aria-hidden="true">
+                  {photos.map((u, i) => (
+                    <span key={u ?? i} data-vue={i === vue ? "" : undefined} />
+                  ))}
+                </span>
+              )}
               <span className="sw-verdict sw-verdict-garde" aria-hidden="true">Je garde</span>
               <span className="sw-verdict sw-verdict-passe" aria-hidden="true">Pas pour moi</span>
               {carte.decouverte && <span className="sw-ailleurs">Pour changer</span>}
@@ -354,7 +401,7 @@ export default function Swipe({ connecte }: { connecte: boolean }) {
           <span className="sw-coeur" aria-hidden="true" />
         </button>
       </div>
-      <p className="sw-aide">Glisse la carte, ou utilise les flèches ← →.</p>
+      <p className="sw-aide">Glisse la carte ou utilise ← →. Touche la photo pour voir les autres.</p>
 
       {/* ---------- ce qu'on a compris ---------- */}
       {traits.length > 0 && (

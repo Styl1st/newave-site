@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { PRODUCT_CATEGORIES } from "@/lib/taxonomy";
-import { premiereImage } from "@/lib/medias";
+import { estUneVideo, premiereImage } from "@/lib/medias";
 import { composerLaPile, profilSur, type Carte } from "@/lib/swipe";
 
 /**
@@ -64,7 +64,8 @@ export async function POST(request: Request) {
 
   const pioche: Carte[] = (data as Ligne[])
     .map((l) => {
-      const images = (l.images ?? []).filter(Boolean);
+      // Des photos seulement : le swipe les fait défiler, une vidéo n'y a pas sa place.
+      const images = (l.images ?? []).filter((u) => u && !estUneVideo(u));
       return {
         id: l.id,
         slug: l.slug,
