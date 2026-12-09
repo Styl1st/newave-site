@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import { LienReinitialisation, MonCompteForm } from "@/components/AccountForms";
 import CompteEcran, { type Espace } from "@/components/CompteEcran";
-import VisuelMonCompte from "@/components/compte/VisuelMonCompte";
 import SuppressionCompte from "@/components/SuppressionCompte";
 import ThemePicker from "@/components/ThemePicker";
 import ProfilForum from "@/components/forum/ProfilForum";
 import { moiForum } from "@/lib/forum-queries";
 import { photoSure } from "@/lib/forum";
-import PhotoCompte from "@/components/compte/PhotoCompte";
 import { requireUser } from "@/lib/auth";
 import { lireApparenceDuCompte } from "@/lib/apparence";
 import { ROLE_LABEL } from "@/lib/types";
 import { getManagedBrands } from "@/lib/brand-space";
 import { getFavoriteBrands } from "@/lib/favorites";
-import { PREFERENCES_DEFAUT, decrireApparence } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Mon compte" };
 export const dynamic = "force-dynamic";
@@ -88,8 +85,6 @@ export default async function ComptePage() {
   /* ---------------- « Mon compte » : nom, adresse, mot de passe ---------------- */
   const pageMonCompte = (
     <div className="flex flex-col gap-5">
-      <VisuelMonCompte id={profile.id} initiale={initiale} photo={photo} role={role} />
-
       {/* Le nom part en base, l'adresse part dans Supabase Auth, et les
           deux n'échouent pas ensemble : c'est tout le soin qu'il y a
           dans `MonCompteForm`. */}
@@ -149,28 +144,7 @@ export default async function ComptePage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-[var(--pad)] py-7 sm:py-11">
-      {/* L'en-tête ne sert plus qu'au grand écran : au doigt, le bandeau
-          compact du hub dit la même chose en quarante-six pixels, et les
-          quatre-vingts qu'il rendait sont ce qui manquait pour que le
-          hub tienne sans défiler. */}
-      <header className="rise mb-7 hidden sm:mb-9 lg:block">
-        {/* La photo de profil se change ici, en touchant le carré ou le
-            lien sous l'adresse : voir `PhotoCompte`. */}
-        <PhotoCompte id={profile.id} initiale={initiale} avatar={photo} taille={76} arrondi={24}>
-          <p className="eyebrow m-0">Ton compte</p>
-          <h1 className="m-0 mt-1.5 truncate text-[clamp(22px,4.9vw,34px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white">
-            {profile.display_name ?? "Mon compte"}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <p className="m-0 min-w-0 truncate text-[14.5px] font-medium text-white/78">
-              {profile.email}
-            </p>
-            {role && <span className="badge">{role}</span>}
-          </div>
-        </PhotoCompte>
-      </header>
-
+    <div className="mx-auto w-full max-w-3xl px-[var(--pad)] py-7 sm:py-11">
       <CompteEcran
         espaces={espaces}
         identite={{
@@ -181,11 +155,6 @@ export default async function ComptePage() {
           photo,
           role,
         }}
-        /* Le compte fait foi, comme partout ailleurs sur l'apparence.
-           Le stockage local ne reprend la main que pour un visiteur qui
-           n'a jamais rien enregistré — et le hub relit cette copie-là au
-           retour de la page Apparence, quand elle est à jour. */
-        apparenceInitiale={decrireApparence(apparence ?? PREFERENCES_DEFAUT)}
         profil={pageMonCompte}
         apparence={pageApparence}
       />

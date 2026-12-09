@@ -7249,3 +7249,66 @@ html[data-clair="1"] .li-survol:hover .li-nom > span {
 .barre-nue nav > .li-lien:hover, .barre-nue nav > .li-lien:focus-visible { background-color: rgba(255, 255, 255, .1); }
 html[data-clair="1"] .barre-nue nav > .li-lien:hover { background-color: rgba(34, 16, 70, .07); }
 .barre-nue .puce-barre:not(.puce-avatar) { margin-left: 0; }
+
+/* ---------- la page de compte (voir `CompteEcran`) ----------
+   Posée sur la page comme la barre du haut : les espaces sont des
+   cartes légères qu'on reconnaît d'un coup d'œil, les réglages deux
+   onglets avec la même pastille qui glisse que les liens de la barre. */
+.cp-deconnexion {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--color-white) 72%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-white) 22%, transparent);
+  transition: color .25s, background-color .25s, box-shadow .25s;
+}
+.cp-deconnexion:hover { color: var(--color-white); background-color: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-white) 40%, transparent); }
+
+.cp-espaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.cp-espace {
+  display: flex; align-items: center; gap: 13px; padding: 15px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  transition: background-color .25s, box-shadow .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.cp-espace:hover { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 14px 30px -18px rgba(var(--accent-1), .8); transform: translateY(-2px); }
+.cp-espace-icone {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: var(--color-white);
+  background: linear-gradient(140deg, rgba(var(--accent-1), .35), rgba(var(--accent-2), .3));
+}
+.cp-espace-fleche { color: color-mix(in srgb, var(--color-white) 40%, transparent); transition: transform .3s, color .25s; }
+.cp-espace:hover .cp-espace-fleche { color: var(--color-white); transform: rotate(-90deg) translateY(3px); }
+
+.cp-onglets {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 320px);
+  padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.cp-onglets-pastille {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px;
+  background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+  transform: translateX(calc(var(--rang, 0) * 100%));
+  transition: transform .5s cubic-bezier(.3, 1.25, .4, 1);
+}
+.cp-onglets-pastille::before {
+  content: ""; position: absolute; inset: -4px -8px; border-radius: 999px; filter: blur(10px); opacity: .6;
+  background:
+    radial-gradient(55% 95% at 28% 50%, rgba(var(--accent-1), .8), transparent 72%),
+    radial-gradient(55% 95% at 74% 50%, rgba(var(--accent-2), .8), transparent 72%);
+}
+.cp-onglet {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+  border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; border-radius: 999px;
+  color: color-mix(in srgb, var(--color-white) 65%, transparent); transition: color .25s;
+}
+.cp-onglet:hover, .cp-onglet-choisi { color: var(--color-white); }
+.cp-onglet:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; }
+
+html[data-clair="1"] .cp-espace, html[data-clair="1"] .cp-onglets { background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px rgba(34, 16, 70, .1); }
+html[data-clair="1"] .cp-onglets-pastille { background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 1px rgba(34, 16, 70, .12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-onglets-pastille, .cp-espace, .cp-espace-fleche { transition: none; }
+}
+
+/* Les traits en haut de la photo du swipe : un par photo, le plein
+   marque celle qu'on regarde. Touche le bord droit pour la suivante. */
+.sw-barres { position: absolute; left: 12px; right: 12px; top: 8px; z-index: 2; display: flex; gap: 4px; pointer-events: none; }
+.sw-barres > span { flex: 1; height: 3px; border-radius: 3px; background: rgba(20, 6, 50, .22); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .5); transition: background-color .25s; }
+.sw-barres > span[data-vue] { background: rgba(20, 6, 50, .75); }
