@@ -191,7 +191,7 @@ export default function RechercheAccueil() {
            fichier de le contourner. */
         /* `champ-loupe` seulement au doigt : c'est là que la loupe
            remplace le raccourci. Voir globals.css. */
-        className="champ champ-trait champ-loupe sm:[padding-left:16px]"
+        className="champ champ-trait champ-loupe relative z-40 sm:[padding-left:16px]"
       />
 
       {/* LA LOUPE PREND LA PLACE DU RACCOURCI, ET SEULEMENT AU DOIGT.
@@ -202,14 +202,14 @@ export default function RechercheAccueil() {
           son texte d'invite. La loupe le désigne d'un coup d'œil, avant
           même qu'on lise. En grand, c'est le raccourci qui tient ce rôle,
           et deux signes pour la même chose feraient un de trop. */}
-      <IconLoupe className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45 sm:hidden" />
+      <IconLoupe className="pointer-events-none absolute left-3.5 top-1/2 z-40 h-4 w-4 -translate-y-1/2 text-white/45 sm:hidden" />
 
       {/* Le raccourci s'efface dès qu'on tape : il rappelle un geste, il
           n'a plus rien à dire une fois le curseur dedans. Et il ne
           s'affiche pas au doigt : un téléphone n'a ni ⌘ ni Ctrl, et le
           badge mangerait la place du texte d'invite. */}
       {!query && (
-        <span className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-[10.5px] font-extrabold tracking-[0.06em] text-white/40 sm:block">
+        <span className="pointer-events-none absolute right-4 top-1/2 z-40 hidden -translate-y-1/2 text-[10.5px] font-extrabold tracking-[0.06em] text-white/40 sm:block">
           <Raccourci />
         </span>
       )}
@@ -224,7 +224,7 @@ export default function RechercheAccueil() {
        * ancré au champ, et il descend avec lui.
        */}
       {ouvrable && (
-        <div className="rch-flottant absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto p-3">
+        <div className="rch-flottant absolute -left-6 -right-6 -top-6 z-30 max-h-[72vh] overflow-y-auto px-8 pb-12 pt-[88px] sm:-left-14 sm:-right-14 sm:px-16">
           {proposees.length > 0 && (
             <>
               <p className="eyebrow m-0 mb-2">

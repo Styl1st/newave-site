@@ -7397,14 +7397,18 @@ html[data-clair="1"] .sw-filtre[aria-pressed="true"] { background: rgba(255, 255
 html[data-clair="1"] .champ.champ-trait { background-color: transparent; border: 0; }
 @media (min-width: 640px) { .champ.champ-trait { font-size: 18px; } }
 .rch-flottant {
-  /* Le flou cache ce qui passe dessous mieux qu'un fond noir, et garde la teinte de la page. */
-  border-radius: 20px;
-  background: rgba(var(--voile), .6);
-  backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5);
-  box-shadow: 0 30px 70px -32px rgba(6, 1, 18, .8), inset 0 1px 0 rgba(255, 255, 255, .1);
+  /* Pas de fenêtre : un fondu sombre et flou, du champ jusque sous les
+     suggestions, qui s'efface sur les côtés et
+     vers le bas, juste assez opaque pour bien lire ce qu'on tape. */
+  background: linear-gradient(180deg, rgba(var(--voile), .92), rgba(var(--voile), .86) 70%, rgba(var(--voile), 0));
+  backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 40px, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 40px, #000 78%, transparent);
+  mask-composite: intersect;
   animation: rchPanneau .32s cubic-bezier(.3, 1.2, .4, 1) both;
 }
-html[data-clair="1"] .rch-flottant { background: rgba(255, 255, 255, .96); box-shadow: 0 30px 70px -28px rgba(60, 30, 120, .35); }
+html[data-clair="1"] .rch-flottant { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .9) 70%, rgba(255, 255, 255, 0)); }
 
 /* ---------- les appels de l'accueil ----------
    L'appel principal prend la pastille de verre et la lueur des liens de
