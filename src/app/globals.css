@@ -7429,3 +7429,15 @@ html[data-clair="1"] .rch-flottant { background: rgba(255, 255, 255, .96); box-s
 .cta-fleche { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .cta-lueur:hover .cta-fleche, .cta-texte:hover .cta-fleche { transform: translateX(4px); }
 html[data-clair="1"] .cta-lueur { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(34, 16, 70, .14); }
+
+/* La sortie vers la boutique d'une marque : une ligne entre deux filets,
+   plus une grande carte blanche. La flèche avance au survol. */
+.lien-sortie {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 12px;
+  color: var(--color-white); border-block: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  transition: background-color .25s;
+}
+.lien-sortie:hover { background: rgba(255, 255, 255, .06); }
+.lien-sortie:hover .cta-fleche { transform: translateX(5px); }
+/* L'achat d'une pièce : la pastille de lueur, en pleine largeur et sur deux lignes. */
+.cta-achat { width: 100%; justify-content: space-between; border-radius: 20px; padding: 16px 22px; text-align: left; }

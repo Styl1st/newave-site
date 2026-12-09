@@ -147,9 +147,9 @@ export default function RayonsPieces({
 
   const chip =
     "shrink-0 rounded-full px-3.5 py-2 text-[12.5px] font-bold transition active:scale-[.97]";
-  const actif = "bg-white text-[var(--color-ink)]";
-  const inactif =
-    "border border-white/25 text-white/78 hover:bg-white/12 hover:text-white";
+  // Comme les filtres du swipe : rien d'encadré au repos, une pastille de verre sur le choix.
+  const actif = "bg-white/14 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)]";
+  const inactif = "text-white/70 hover:bg-white/8 hover:text-white";
   /* Les tags fins, un cran en dessous : plus petits, sans fond, pour
      qu'on lise la rangée du dessus comme le choix principal. */
   const chipFin =

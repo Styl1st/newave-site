@@ -168,10 +168,10 @@ export default function FavoriteButton({
         onClick={onClick}
         disabled={pending}
         aria-pressed={favorited}
-        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-extrabold uppercase tracking-[0.08em] transition disabled:opacity-60 ${
+        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[14px] font-bold transition active:scale-[.97] disabled:opacity-60 ${
           favorited
-            ? "bg-white text-[var(--color-ink)] shadow-[0_4px_14px_rgba(var(--voile),0.3)]"
-            : "border border-white/40 text-white hover:bg-white/12"
+            ? "bg-white/14 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.32)]"
+            : "text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)] hover:bg-white/8 hover:text-white"
         }`}
       >
         <Coeur plein={favorited} />

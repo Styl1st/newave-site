@@ -59,7 +59,7 @@ export default async function SectionAvis({
   const moyenne = total > 0 ? avis.reduce((s, a) => s + a.note, 0) / total : 0;
 
   return (
-    <section className="mt-9 sm:mt-12">
+    <section className="mt-9 sm:mt-12" data-ancre="">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow m-0">Les avis</p>

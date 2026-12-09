@@ -329,17 +329,17 @@ export default async function PiecePage({ params }: Props) {
             rel="noopener noreferrer sponsored nofollow"
             data-reveal
             data-achat-principal
-            className="card-light flex items-center justify-between gap-4 px-6 py-5"
+            className="cta-lueur cta-achat"
           >
-            <span className="relative z-3">
+            <span>
               <span className="block text-[15px] font-extrabold tracking-[-0.01em]">
                 {achat}
               </span>
-              <span className="mt-0.5 block text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#6a5a92]">
+              <span className="mt-0.5 block text-[12px] font-semibold text-white/60">
                 Tu quittes NEWAVE SPHERE
               </span>
             </span>
-            <span className="relative z-3 text-[20px] font-black text-[#3a2470]">→</span>
+            <span aria-hidden className="cta-fleche text-[20px] font-black">→</span>
           </a>
 
           {/* ---------- description ---------- */}

@@ -389,7 +389,7 @@ export default async function BrandPage({ params }: Props) {
               href={`/api/go/marque/${brand.id}`}
               target="_blank"
               rel="noopener noreferrer sponsored nofollow"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-extrabold text-[var(--color-ink)] shadow-[0_6px_20px_-8px_rgba(var(--voile),0.6)] transition hover:opacity-90 active:scale-[.97]"
+              className="cta-lueur"
             >
               {libelleBoutique(plateforme)}
               <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
@@ -568,9 +568,9 @@ export default async function BrandPage({ params }: Props) {
           target="_blank"
           rel="noopener noreferrer sponsored nofollow"
           data-reveal
-          className="card-light mt-8 flex items-center justify-between gap-4 px-6 py-5"
+          className="lien-sortie mt-8"
         >
-          <span className="relative z-3">
+          <span>
             <span className="block text-[15px] font-extrabold tracking-[-0.01em]">
               {plateforme
                 ? `${plateforme.bouton} · ${brand.name}`
@@ -578,11 +578,11 @@ export default async function BrandPage({ params }: Props) {
                   ? `Voir toute la boutique ${brand.name}`
                   : `Découvrir la boutique ${brand.name}`}
             </span>
-            <span className="mt-0.5 block text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#6a5a92]">
+            <span className="mt-0.5 block text-[12px] font-semibold text-white/55">
               Tu quittes NEWAVE SPHERE
             </span>
           </span>
-          <span className="relative z-3 text-[20px] font-black text-[#3a2470]">→</span>
+          <span aria-hidden className="cta-fleche text-[20px] font-black">→</span>
         </a>
       )}
 
