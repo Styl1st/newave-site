@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import SuiteDeListe from "./SuiteDeListe";
 import Grille from "./Grille";
 import ProductCard, { CADRES_VITRINE, DECALAGES_VITRINE } from "./ProductCard";
 import { compterLesRayons, rayonDe } from "@/lib/rayons";
@@ -287,21 +288,16 @@ export default function RayonsPieces({
         }
       </Grille>
 
+      {/* Le même pied que la page Pièces et l'annuaire : un trait qui
+          avance, un mot, le compte. Voir `SuiteDeListe`. */}
       {reste > 0 && (
-        <div className="mt-7 flex flex-col items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCombien((n) => n + LOT)}
-            className="card-light px-7 py-3.5"
-          >
-            <span className="relative z-3 text-[14px] font-extrabold">
-              Voir {Math.min(reste, LOT)} pièce{Math.min(reste, LOT) > 1 ? "s" : ""} de plus
-            </span>
-          </button>
-          <p className="m-0 text-[12px] font-bold uppercase tracking-[0.14em] text-white/45">
-            {visibles.length} sur {duRayon.length}
-          </p>
-        </div>
+        <SuiteDeListe
+          affiches={visibles.length}
+          total={duRayon.length}
+          prochain={`${Math.min(reste, LOT)} pièce${Math.min(reste, LOT) > 1 ? "s" : ""}`}
+          onCharger={() => setCombien((n) => n + LOT)}
+          raccourci={false}
+        />
       )}
     </>
   );
