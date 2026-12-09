@@ -202,13 +202,10 @@ export default function BarreDuHaut({
         />
       )}
 
-      {/* Le verre et le liseré ne reviennent que pour la recherche : un
-          champ de saisie a besoin d'un cadre pour se lire comme tel. */}
-      <div className={`${ouvert ? "barre barre-anneau " : "barre-nue "}relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5`}>
-        {/* Le liseré chromé qui dérive, porté par la carte graphique et
-            non plus par le processeur. Voir `.anneau-chrome`. */}
-        {ouvert && <span className="anneau-chrome" aria-hidden="true" />}
-
+      {/* Ouverte, la recherche reste posée sur la page comme les liens :
+          un simple trait sous le champ dit où l'on écrit. Voir
+          `.barre-recherche`. */}
+      <div className={`${ouvert ? "barre-recherche " : "barre-nue "}relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 py-2 pl-3 pr-2 sm:pl-4 sm:pr-2.5`}>
         {/* `contents` plutôt qu'un vrai bloc : fermé, le logo reste
             exactement l'enfant qu'il était, sans boîte en plus. */}
         <span className={ouvert ? "hidden shrink-0 sm:block" : "contents"}>{logo}</span>
@@ -257,7 +254,7 @@ export default function BarreDuHaut({
               aria-expanded={panneauGarni}
               aria-controls={PANNEAU}
               autoComplete="off"
-              className="min-w-0 flex-1 border-0 bg-transparent py-2 text-[15px] font-medium tracking-[-0.02em] text-white outline-none placeholder:text-white/50 sm:text-[19px]"
+              className="min-w-0 flex-1 border-0 bg-transparent py-2 text-[16px] font-medium tracking-[-0.02em] text-white outline-none placeholder:text-white/50 sm:text-[19px]"
             />
 
             <span className="requete-touche hidden shrink-0 sm:inline-block">Échap</span>
@@ -266,7 +263,7 @@ export default function BarreDuHaut({
               type="button"
               onClick={fermer}
               aria-label="Fermer la recherche"
-              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/14 text-[14px] font-black text-white transition before:absolute before:-inset-1 before:content-[''] hover:bg-white/26 active:scale-95"
+              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-[14px] font-black text-white/75 transition before:absolute before:-inset-1 before:content-[''] hover:bg-white/10 hover:text-white active:scale-95"
             >
               ✕
             </button>

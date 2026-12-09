@@ -70,7 +70,7 @@ export default async function Header() {
             : []),
           { href: "/compte", label: "Mon compte" },
           { href: "/messages", label: "Messages" },
-          { href: "/favoris", label: "Marques suivies" },
+          { href: "/favoris", label: "Mes favoris" },
           ...(profile.role === "admin" ? [{ href: "/admin", label: "Administration" }] : []),
         ],
       }
@@ -245,7 +245,7 @@ export default async function Header() {
               <BoutonConnexion />
             )}
             <MobileMenu
-              liens={NAV.slice(0, 7)}
+              liens={NAV.slice(0, 8)}
               compte={compte}
               action={{ href: "/candidature", label: "Proposer une marque" }}
             />

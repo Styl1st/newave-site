@@ -126,11 +126,6 @@ export default function CompteEcran({
                     {e.note}
                   </span>
                 </span>
-                {e.compte !== null && (
-                  <span className="text-[22px] font-black tabular-nums leading-none text-white">
-                    {e.compte}
-                  </span>
-                )}
                 <IconChevron className="cp-espace-fleche h-4 w-4 shrink-0 -rotate-90" />
               </Link>
             );
@@ -177,6 +172,7 @@ export default function CompteEcran({
         <div
           role="tabpanel"
           id="volet-profil"
+          data-ancre=""
           aria-labelledby="onglet-profil"
           className={onglet === "profil" ? "" : "hidden"}
         >

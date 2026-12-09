@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import IconeNommee, { DESSINS_BARRE } from "./IconeNommee";
 import { usePathname } from "next/navigation";
 import { estPageConnexion } from "@/lib/page-connexion";
 
@@ -18,11 +19,9 @@ export default function BoutonConnexion() {
   if (estPageConnexion(chemin)) return null;
 
   return (
-    <Link
-      href="/connexion"
-      className="rounded-full bg-white px-3.5 py-2 text-[12px] font-black text-[var(--color-ink)] shadow-[0_3px_12px_rgba(var(--voile),0.3)] active:scale-95"
-    >
-      Connexion
+    // Comme sur ordinateur : l'icône et son nom, sans pilule blanche.
+    <Link href="/connexion" aria-label="Connexion" className="li-lien li-ouvert">
+      <IconeNommee dessin={DESSINS_BARRE.personne} label="Connexion" />
     </Link>
   );
 }

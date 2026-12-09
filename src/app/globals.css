@@ -7312,3 +7312,49 @@ html[data-clair="1"] .cp-onglets-pastille { background: rgba(255, 255, 255, .9);
 .sw-barres { position: absolute; left: 12px; right: 12px; top: 8px; z-index: 2; display: flex; gap: 4px; pointer-events: none; }
 .sw-barres > span { flex: 1; height: 3px; border-radius: 3px; background: rgba(20, 6, 50, .22); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .5); transition: background-color .25s; }
 .sw-barres > span[data-vue] { background: rgba(20, 6, 50, .75); }
+
+/* Le profil se lit à même la page, comme la barre du haut : ses
+   sections ne sont plus des panneaux de verre mais des parties
+   séparées d'un filet. Les champs gardent leur cadre, c'est ce qui
+   dit qu'on peut y écrire. La suppression garde son rouge. */
+[data-ancre] .glass, html[data-clair="1"] [data-ancre] .glass {
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding: 26px 0 6px; border-top: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+}
+
+/* Les espaces : des liens posés sur la page entre deux filets, plus des cartes. */
+.cp-espaces { padding: 6px 0; border-block: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent); gap: 4px; }
+.cp-espace { background: none; box-shadow: none; padding: 12px; border-radius: 14px; }
+.cp-espace:hover { background: rgba(255, 255, 255, .07); box-shadow: none; transform: none; }
+html[data-clair="1"] .cp-espace { background: none; box-shadow: none; }
+
+/* ---------- la recherche ouverte dans la barre ----------
+   Plus de pilule de verre : le champ reste posé sur la page, souligné
+   d'un trait aux couleurs du thème qui se dessine de gauche à droite.
+   Le contenu monte en fondu au lieu d'apparaître d'un coup, et le
+   panneau des suggestions descend juste après. */
+.barre-recherche::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 1.5px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--accent-1), 0), rgba(var(--accent-1), .95) 18%, rgba(var(--accent-2), .95) 82%, rgba(var(--accent-2), 0));
+  transform-origin: left center; animation: rchTrait .55s cubic-bezier(.3, 1.1, .4, 1) both;
+}
+@keyframes rchTrait { from { transform: scaleX(0); opacity: 0; } }
+.barre-recherche > * { animation: rchEntre .4s cubic-bezier(.3, 1.25, .4, 1) both; }
+.barre-recherche > input { animation-delay: .05s; }
+@keyframes rchEntre { from { opacity: 0; transform: translateY(5px); } }
+.barre-recherche input:focus-visible { outline: none; }
+
+.rch-panneau {
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(var(--voile), .9), rgba(var(--voile), .78));
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 30px 70px -30px rgba(6, 1, 18, .85), inset 0 1px 0 rgba(255, 255, 255, .12);
+  animation: rchPanneau .38s .06s cubic-bezier(.3, 1.2, .4, 1) both;
+}
+@keyframes rchPanneau { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
+html[data-clair="1"] .rch-panneau { background: rgba(255, 255, 255, .9); box-shadow: 0 30px 70px -30px rgba(60, 30, 120, .35), inset 0 0 0 1px rgba(34, 16, 70, .08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .barre-recherche::after, .barre-recherche > *, .rch-panneau { animation: none; }
+}
