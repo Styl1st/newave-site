@@ -148,7 +148,7 @@ export default async function HomePage() {
 
         {/* Le champ mène à une fiche ou à l'annuaire, jamais à une
             deuxième recherche maison. Voir `RechercheAccueil`. */}
-        <div className="rise rise-3 mt-6 w-full max-w-[640px] sm:mt-8">
+        <div className="rise rise-3 relative z-30 mt-6 w-full max-w-[640px] sm:mt-8">
           <RechercheAccueil />
         </div>
 

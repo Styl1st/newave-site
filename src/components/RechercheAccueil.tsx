@@ -191,7 +191,7 @@ export default function RechercheAccueil() {
            fichier de le contourner. */
         /* `champ-loupe` seulement au doigt : c'est là que la loupe
            remplace le raccourci. Voir globals.css. */
-        className="champ champ-loupe sm:[padding-left:16px]"
+        className="champ champ-trait champ-loupe sm:[padding-left:16px]"
       />
 
       {/* LA LOUPE PREND LA PLACE DU RACCOURCI, ET SEULEMENT AU DOIGT.
@@ -224,7 +224,7 @@ export default function RechercheAccueil() {
        * ancré au champ, et il descend avec lui.
        */}
       {ouvrable && (
-        <div className="glass absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto p-3">
+        <div className="rch-flottant absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto p-3">
           {proposees.length > 0 && (
             <>
               <p className="eyebrow m-0 mb-2">
