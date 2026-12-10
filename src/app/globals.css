@@ -6155,6 +6155,10 @@ html[data-clair="1"] .ligne-halo-logo {
 .coeur-halo > button[aria-pressed="false"]:hover {
   background: color-mix(in srgb, var(--color-white) 18%, transparent);
 }
+/* Le cœur d'une ligne est posé sur le fond uni de la page, pas sur une
+   photo : flouter ce qui est derrière ne changeait rien à l'œil, mais
+   coûtait un calque flouté par ligne, recalculé à chaque défilement. */
+.coeur-halo > button { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* La lettre de chaque groupe, en grand et en contour. */
 .lettre-contour {
